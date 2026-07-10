@@ -5,6 +5,10 @@ const bodyParser = require('body-parser');
 const app = express();
 const port = 3000;
 
+// Sube el límite para permitir Base64 grandes de imágenes/PDFs
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ limit: '50mb', extended: true }));
+
 // Importar rutas
 const whatsappRoutes = require('./routes/whatsapp');
 
